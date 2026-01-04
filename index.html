@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VTU MASTER ENTERPRISE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .loader { border: 3px solid #f3f3f3; border-top: 3px solid #2563eb; border-radius: 50%; width: 20px; height: 20px; animation: spin 1s linear infinite; display: none; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .btn-loading .loader { display: inline-block; }
+        .btn-loading .btn-text { display: none; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="auth-ui" class="min-h-screen flex items-center justify-center p-6">
+        <div class="bg-white w-full max-w-md p-8 rounded-[2.5rem] shadow-2xl">
+            <h1 class="text-3xl font-black text-blue-600 text-center mb-8 italic">VTU MASTER</h1>
+            
+            <div id="v-login" class="space-y-4">
+                <input id="l-email" placeholder="Email" class="w-full p-4 border rounded-2xl outline-blue-600">
+                <input id="l-pass" type="password" placeholder="Password" class="w-full p-4 border rounded-2xl outline-blue-600">
+                <button onclick="handleAction('login', this)" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center"><span class="btn-text">SIGN IN</span><div class="loader"></div></button>
+                <div class="flex justify-between px-2 text-[10px] font-bold text-blue-600 uppercase">
+                    <span onclick="showV('reg')" class="cursor-pointer">Register</span>
+                    <span onclick="showV('forgot')" class="text-red-500 cursor-pointer">Forgot Password?</span>
+                </div>
+            </div>
+
+            <div id="v-reg" class="hidden space-y-4">
+                <input id="r-email" placeholder="Email" class="w-full p-4 border rounded-2xl">
+                <input id="r-pass" type="password" placeholder="Password" class="w-full p-4 border rounded-2xl">
+                <input id="r-ans" placeholder="Secret Pet Name?" class="w-full p-4 border rounded-2xl">
+                <button onclick="handleAction('register', this)" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center"><span class="btn-text">CREATE ACCOUNT</span><div class="loader"></div></button>
+                <p onclick="showV('login')" class="text-center text-xs font-bold text-slate-400 cursor-pointer">BACK</p>
+            </div>
+
+            <div id="v-forgot" class="hidden space-y-4">
+                <input id="f-email" placeholder="Email" class="w-full p-4 border rounded-2xl">
+                <input id="f-ans" placeholder="Secret Answer" class="w-full p-4 border rounded-2xl">
+                <button onclick="handleAction('recover', this)" class="w-full bg-slate-800 text-white py-4 rounded-2xl font-bold flex items-center justify-center"><span class="btn-text">RECOVER</span><div class="loader"></div></button>
+                <div id="pass-display" class="hidden p-4 bg-green-50 border-2 border-dashed border-green-200 rounded-2xl text-center"><h2 id="found-password" class="text-xl font-bold text-green-700"></h2></div>
+                <p onclick="showV('login')" class="text-center text-xs font-bold text-blue-600 cursor-pointer">BACK</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="admin-ui" class="hidden min-h-screen p-4 md:p-8 max-w-5xl mx-auto space-y-8 pb-20">
+        <div class="bg-slate-900 text-white p-6 rounded-[2rem] flex justify-between items-center">
+            <div><h2 class="text-xl font-black italic">ADMIN MASTER</h2><p class="text-[9px] text-slate-400 uppercase">System Control</p></div>
+            <button onclick="location.reload()" class="bg-red-500 px-4 py-2 rounded-xl text-xs font-bold">LOGOUT</button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100">
+                <h3 class="font-black italic text-orange-600 mb-4 text-sm uppercase"><i class="fas fa-signal mr-2"></i> Price Manager</h3>
+                <div class="space-y-3">
+                    <select id="adm-p-net" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none"><option>MTN</option><option>GLO</option><option>AIRTEL</option><option>9MOBILE</option></select>
+                    <input id="adm-p-name" placeholder="Plan Name (e.g 1GB SME)" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none">
+                    <input id="adm-p-price" type="number" placeholder="User Price (₦)" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none">
+                    <input id="adm-p-id" placeholder="API Plan ID" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none">
+                    <button onclick="handleAction('addPrice', this)" class="w-full bg-orange-500 text-white py-4 rounded-2xl font-bold flex items-center justify-center"><span class="btn-text">ADD PLAN</span><div class="loader"></div></button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100">
+                <h3 class="font-black italic text-blue-600 mb-4 text-sm uppercase"><i class="fas fa-wallet mr-2"></i> Wallet Funding</h3>
+                <div class="space-y-3">
+                    <input id="adm-f-email" placeholder="User Email" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none">
+                    <input id="adm-f-amt" type="number" placeholder="Amount (₦)" class="w-full p-4 bg-slate-50 border rounded-2xl outline-none">
+                    <button onclick="handleAction('manualFund', this)" class="w-full bg-blue-600 text-white py-4 rounded-2xl font-bold flex items-center justify-center"><span class="btn-text">CREDIT USER</span><div class="loader"></div></button>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100">
+                <h3 class="font-black italic text-green-600 mb-4 text-sm uppercase"><i class="fas fa-university mr-2"></i> Manual Bank Settings</h3>
+                <textarea id="adm-bank" class="w-full p-4 bg-slate-50 border rounded-2xl h-24 outline-none text-sm" placeholder="Bank: Name | Acc: 000..."></textarea>
+                <button onclick="handleAction('updateBank', this)" class="w-full bg-green-600 text-white py-4 rounded-2xl font-bold mt-3 flex items-center justify-center"><span class="btn-text">UPDATE BANK</span><div class="loader"></div></button>
+            </div>
+
+            <div class="bg-white p-6 rounded-[2.5rem] shadow-sm border border-slate-100 lg:col-span-2">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="font-black italic text-sm uppercase">Transaction Logs</h3>
+                    <button onclick="fetchLogs()" class="text-blue-600 font-bold text-xs">REFRESH</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs">
+                        <thead><tr class="text-slate-400 border-b"><th class="pb-2">User</th><th class="pb-2">Type</th><th class="pb-2">Amount</th><th class="pb-2">Date</th></tr></thead>
+                        <tbody id="admin-logs"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = "https://script.google.com/macros/s/AKfycbw5E3_hkE1meezDFw26HhKwSNRfvAOJnVz1yu61U7gi3siUjcf6tshnhufZvB0XYhnf/exec"; // REPLACE WITH YOUR DEPLOYED URL
+
+        function showV(v) {
+            ['v-login', 'v-reg', 'v-forgot'].forEach(x => document.getElementById(x).classList.add('hidden'));
+            document.getElementById('v-' + v).classList.remove('hidden');
+        }
+
+        async function handleAction(type, btn) {
+            btn.classList.add('btn-loading');
+            let body = { action: type, adminEmail: "ibrahimonline84@gmail.com", adminPass: "12345" };
+
+            if(type === 'login') { body.email = document.getElementById('l-email').value; body.password = document.getElementById('l-pass').value; }
+            if(type === 'register') { body.email = document.getElementById('r-email').value; body.password = document.getElementById('r-pass').value; body.question = "Pet Name?"; body.answer = document.getElementById('r-ans').value; }
+            if(type === 'recover') { body.email = document.getElementById('f-email').value; body.answer = document.getElementById('f-ans').value; }
+            if(type === 'manualFund') { body.targetEmail = document.getElementById('adm-f-email').value; body.amount = document.getElementById('adm-f-amt').value; }
+            if(type === 'updateBank') { body.bankInfo = document.getElementById('adm-bank').value; }
+            if(type === 'addPrice') { 
+                body.network = document.getElementById('adm-p-net').value;
+                body.planName = document.getElementById('adm-p-name').value;
+                body.userPrice = document.getElementById('adm-p-price').value;
+                body.planID = document.getElementById('adm-p-id').value;
+            }
+
+            try {
+                const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(body) });
+                const data = await res.json();
+                if(data.status === 'success') {
+                    if(type === 'login') {
+                        document.getElementById('auth-ui').classList.add('hidden');
+                        if(data.role === 'admin') { document.getElementById('admin-ui').classList.remove('hidden'); fetchLogs(); }
+                        else alert("User Login Successful!");
+                    } else if(type === 'recover') {
+                        document.getElementById('pass-display').classList.remove('hidden');
+                        document.getElementById('found-password').innerText = data.password;
+                    } else { alert(data.msg); if(type === 'register') showV('login'); }
+                } else { alert(data.msg); }
+            } catch(e) { alert("Check your URL and Deployment settings."); }
+            btn.classList.remove('btn-loading');
+        }
+
+        async function fetchLogs() {
+            const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action: 'getAllTransactions', adminEmail: "ibrahimonline84@gmail.com", adminPass: "12345" }) });
+            const result = await res.json();
+            document.getElementById('admin-logs').innerHTML = result.data.map(tx => `
+                <tr class="border-b"><td class="py-2">${tx[1]}</td><td>${tx[2]}</td><td class="font-bold">₦${tx[3]}</td><td>${new Date(tx[0]).toLocaleDateString()}</td></tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
